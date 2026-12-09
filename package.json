@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-codex-cursor-api-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code、Codex、Cursor、Cline、Roo Code、OpenCode、CC Switch 国内直连配置与 Base URL 离线校验工具（AIFast Link www.aifast.link）",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

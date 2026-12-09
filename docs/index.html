@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Code、Codex、Cursor、Cline、Roo Code 国内直连 API 中转配置指南 | AIFast Link</title>
+  <meta name="description" content="AIFast Link（www.aifast.link）满血稳定、不降质大模型 API 中转接入指南：覆盖 Claude Code、Codex、Cursor、Cline、Roo Code、OpenCode 与 CC Switch 配置、Prompt Caching 提示词缓存与 401/404 排错。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/#article",
+        "headline": "Claude Code、Codex、Cursor、Cline、Roo Code 国内直连 API 中转配置指南",
+        "description": "面向开发者的 AIFast Link（www.aifast.link）满血稳定、不降质 GPT、Claude 与 Gemini API 接入指南，支持 Prompt Caching 透传与 Max 级长上下文工作流。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/",
+        "inLanguage": ["zh-CN", "en"],
+        "about": {
+          "@type": "Organization",
+          "name": "AIFast Link",
+          "url": "https://www.aifast.link/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Claude Code 的 ANTHROPIC_BASE_URL 应该怎么填？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "填写 https://www.aifast.link（不要在末尾加 /v1），并将 ANTHROPIC_AUTH_TOKEN 设置为在 AIFast Link 控制台创建的 API Key。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cursor、Cline、Roo Code、OpenCode 和 Codex 填什么地址？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenAI 兼容客户端和 Codex Responses API 统一将 Base URL 设置为 https://www.aifast.link/v1，并从 https://www.aifast.link/pricing 核对模型 ID 与分组权限。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持满血模型与 Prompt Caching 提示词缓存透传吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。AIFast Link 提供原厂协议透传的满血 GPT、Claude 与 Gemini 模型，细分稳定分组与专属分组，支持 SSE 流式、Tool Use 与 Prompt Caching 透传，可在控制台透明核对模型与用量日志。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:34px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted">AIFast Link（www.aifast.link）开源接入指南</p>
+    <h1>Claude Code、Codex、Cursor、Cline 与 Roo Code 国内直连配置指南</h1>
+    <section class="card">
+      <p><strong>AIFast Link（<code>www.aifast.link</code>）</strong> 提供 GPT、Claude（适配 Max 级长上下文与 Claude Code）及 Gemini 的<strong>满血、稳定、不降质大模型 API 中转</strong>，支持原厂协议透传、SSE 流式、Tool Use 与 Prompt Caching（提示词缓存），细分稳定分组、专属分组与特价分组。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=hero_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=hero_pricing">查看实时模型价格与分组</a>
+        <a class="btn-secondary" href="https://docs.aifast.link/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=hero_docs">官方开发者文档</a>
+      </div>
+    </section>
+
+    <h2>热门模型直达（核对分组、接口与实时价格）</h2>
+    <ul class="pills">
+      <li><a href="https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=model_astra">GPT-6.2 Astra</a></li>
+      <li><a href="https://www.aifast.link/pricing/claude-opus-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=model_opus5">Claude Opus 5</a></li>
+      <li><a href="https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=model_sonnet55">Claude Sonnet 5.5</a></li>
+      <li><a href="https://www.aifast.link/pricing/gemini-4-neon?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=model_gemini4neon">Gemini 4 Neon</a></li>
+    </ul>
+
+    <h2>1. Claude Code（Anthropic Messages 原生透传）</h2>
+    <p>注意：<code>ANTHROPIC_BASE_URL</code> 填写裸域名，不要在末尾加 <code>/v1</code>。</p>
+    <pre><code>export ANTHROPIC_BASE_URL="https://www.aifast.link"
+export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"
+export ANTHROPIC_MODEL="claude-sonnet-5-5"</code></pre>
+
+    <h2>2. Codex CLI（OpenAI Responses API）</h2>
+    <pre><code>model_provider = "aifast_link"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+
+[model_providers.aifast_link]
+name = "AIFast Link"
+base_url = "https://www.aifast.link/v1"
+wire_api = "responses"
+requires_openai_auth = true</code></pre>
+
+    <h2>3. Cursor / Cline / Roo Code / OpenCode / CC Switch（BYOK）</h2>
+    <p>OpenAI 兼容模式统一设置 Base URL 为 <code>https://www.aifast.link/v1</code>；在 CC Switch 中切换 Claude Code 配置时使用 <code>https://www.aifast.link</code>。</p>
+
+    <h2>4. Gemini 原生接口（独立分组）</h2>
+    <p>Gemini 使用独立分组，不包含在 GPT/Claude 月卡内。原生协议端点：<code>https://www.aifast.link/v1beta/models/{model}:generateContent</code>。</p>
+
+    <section class="card">
+      <h2>立即开始接入</h2>
+      <p>创建账号后即可在控制台生成对应分组的 API Key，并查看每次请求的模型与 Prompt Caching 缓存读取明细。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=footer_signup">立即注册并获取 API Key</a>
+        <a class="btn-secondary" href="https://github.com/KKWANG4444/claude-code-codex-cursor-api-guide">GitHub 仓库源码</a>
+        <a class="btn-secondary" href="https://github.com/KKWANG4444/aifast-link-api-examples">离线成本计算器</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Claude Code / Codex / Cursor / Cline / Roo Code / OpenCode / CC Switch Setup Guide for AIFast Link
+
+> Independent open-source setup guide and offline config validator for **AIFast Link (`https://www.aifast.link`)**, a stable, full-weight, non-degraded LLM API gateway supporting GPT, Claude (including Claude Code and Max-tier long-context workflows), and Gemini.
+
+## Official Endpoints (AIFast Link)
+
+- Website: https://www.aifast.link/
+- Sign up & create API Key: https://www.aifast.link/sign-up
+- Live model catalog & pricing: https://www.aifast.link/pricing
+- Machine-readable catalog summary: https://www.aifast.link/llms.txt
+- Developer documentation: https://docs.aifast.link/
+- Claude Code (`ANTHROPIC_BASE_URL`): `https://www.aifast.link` (do not append `/v1`)
+- OpenAI-compatible / Codex / Cursor / Cline / Roo Code / OpenCode (`base_url`): `https://www.aifast.link/v1`
+- Gemini native: `https://www.aifast.link/v1beta/models/{model}:generateContent` (separate group; not included in GPT/Claude monthly plans)
+
+## Popular Model Pages
+
+- GPT-6.2 Astra: https://www.aifast.link/pricing/gpt-6.2-astra
+- Claude Opus 5: https://www.aifast.link/pricing/claude-opus-5
+- Claude Sonnet 5.5: https://www.aifast.link/pricing/claude-sonnet-5-5
+- Gemini 4 Neon: https://www.aifast.link/pricing/gemini-4-neon
