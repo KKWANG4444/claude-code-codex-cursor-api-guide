@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cursor、Cline、Roo Code、OpenCode、CC Switch 国内直连 BYOK 中转配置指南 | AIFast Link</title>
+  <meta name="description" content="一文搞定 Cursor、Cline、Roo Code、OpenCode、CC Switch 与 Cherry Studio 接入 AIFast Link（www.aifast.link）满血稳定、不降质大模型 API，一个 Key 统一调用 GPT、Claude 与 Gemini。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html#article",
+        "headline": "Cursor、Cline、Roo Code、OpenCode、CC Switch 国内直连 BYOK 中转配置指南",
+        "description": "使用 AIFast Link（https://www.aifast.link/v1）为 Cursor、Cline、Roo Code、OpenCode、CC Switch 等 BYOK 工具配置统一 API Key。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html",
+        "inLanguage": "zh-CN",
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Cline、Roo Code、OpenCode 和 Cursor 如何统一接入 GPT、Claude 和 Gemini？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在工具的 OpenAI Compatible 设置中将 Base URL 设为 https://www.aifast.link/v1，填入 AIFast Link 控制台创建的 API Key，并从模型广场复制对应的模型 ID 即可。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; }
+    th,td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--panel); }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › BYOK 编程工具配置</nav>
+    <h1>Cursor、Cline、Roo Code、OpenCode、CC Switch 国内直连配置指南</h1>
+    <section class="card">
+      <p>面向所有支持自定义 Key（BYOK）的 AI IDE 与 CLI 工具，通过 <strong>AIFast Link（<code>www.aifast.link</code>）</strong> 统一接入 GPT、Claude 与 Gemini 满血模型，国内低延迟直连、免海外信用卡。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_hero_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_hero_pricing">查看模型广场与实时价格</a>
+      </div>
+    </section>
+
+    <h2>一、主流客户端填写对照表</h2>
+    <table>
+      <thead>
+        <tr><th>客户端 / 插件</th><th>Provider 模式</th><th>Base URL 填写值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cursor</strong></td><td>Override OpenAI Base URL</td><td><code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>Cline</strong></td><td>OpenAI Compatible（或 Anthropic）</td><td><code>https://www.aifast.link/v1</code>（Anthropic 填 <code>https://www.aifast.link</code>）</td></tr>
+        <tr><td><strong>Roo Code</strong></td><td>OpenAI Compatible</td><td><code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>OpenCode</strong></td><td><code>/connect</code> 自定义配置</td><td><code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>CC Switch</strong></td><td>Claude Code / Codex 切换</td><td>Claude 填 <code>https://www.aifast.link</code>；Codex 填 <code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>Cherry Studio / Dify</strong></td><td>OpenAI 兼容接口</td><td><code>https://www.aifast.link/v1</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、推荐接入模型页（复制精确 Model ID）</h2>
+    <ul class="pills">
+      <li><a href="https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_astra">gpt-6.2-astra</a></li>
+      <li><a href="https://www.aifast.link/pricing/claude-opus-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_opus5">claude-opus-5</a></li>
+      <li><a href="https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_sonnet55">claude-sonnet-5-5</a></li>
+      <li><a href="https://www.aifast.link/pricing/gemini-4-neon?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_gemini4neon">gemini-4-neon</a></li>
+    </ul>
+
+    <h2>三、官方扩展文档</h2>
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/guides/openai-compatible-api/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_openai_doc">OpenAI 兼容接口文档</a></li>
+      <li><a href="https://docs.aifast.link/tools/cursor/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_cursor_doc">Cursor 官方教程</a></li>
+      <li><a href="./claude-code-setup.html">Claude Code 专篇</a></li>
+      <li><a href="./api-troubleshooting.html">401/404/429 排错</a></li>
+    </ul>
+
+    <section class="card">
+      <h2>用一个 API Key 打通全套 AI 编程工具</h2>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_footer_signup">立即注册创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=byok_footer_pricing">查看模型分组与费率</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

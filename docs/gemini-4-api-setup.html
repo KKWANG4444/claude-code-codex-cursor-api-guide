@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini 4 Neon / Carbon / Hydrogen API 国内直连（原生 /v1beta 与 OpenAI 兼容对比）| AIFast Link</title>
+  <meta name="description" content="在 AIFast Link（www.aifast.link）稳定直连满血 Gemini 4 系列模型：区分独立 Gemini 分组、原生 /v1beta generateContent 与 OpenAI 兼容 /v1 两种调用方式。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html#article",
+        "headline": "Gemini 4 Neon / Carbon / Hydrogen API 国内直连（原生 /v1beta 与 OpenAI 兼容对比）",
+        "description": "介绍 AIFast Link（www.aifast.link）独立 Gemini 分组与 Gemini 原生 / OpenAI 兼容双协议接入示例。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html",
+        "inLanguage": "zh-CN",
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "GPT/Claude 月卡包含 Gemini 4 模型吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不包含。AIFast Link 上的 Gemini 使用独立 Gemini 分组，调用前需在模型广场确认对应分组权限与实时价格。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › Gemini 4 API 国内直连</nav>
+    <h1>Gemini 4 Neon / Carbon / Hydrogen API 国内直连教程</h1>
+    <section class="card">
+      <p><strong>AIFast Link（<code>www.aifast.link</code>）</strong> 设有独立的 <strong>Gemini 官方分组与 Gemini 稳定分组</strong>（GPT/Claude 月卡不包含 Gemini），同时支持 Gemini 原生 <code>/v1beta</code> 与 OpenAI 兼容 <code>/v1</code> 两种接入方式。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=gemini_hero_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/gemini-4-neon?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=gemini_neon">Gemini 4 Neon 详情</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=gemini_pricing">全部 Gemini 模型</a>
+      </div>
+    </section>
+
+    <h2>一、方式 A：Gemini 原生接口（<code>/v1beta</code>）</h2>
+    <pre><code>curl https://www.aifast.link/v1beta/models/gemini-4-neon:generateContent \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: 你的_AIFast_Link_API_Key" \
+  -d '{"contents":[{"parts":[{"text":"你好"}]}]}'</code></pre>
+
+    <h2>二、方式 B：OpenAI 兼容 SDK（<code>/v1</code>）</h2>
+    <pre><code>from openai import OpenAI
+client = OpenAI(base_url="https://www.aifast.link/v1", api_key="你的_AIFast_Link_API_Key")
+resp = client.chat.completions.create(
+    model="gemini-4-neon",
+    messages=[{"role": "user", "content": "你好"}]
+)
+print(resp.choices[0].message.content)</code></pre>
+
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/providers/gemini-api/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=gemini_official_doc">Gemini 官方接入教程</a></li>
+      <li><a href="./claude-code-setup.html">Claude Code 直连教程</a></li>
+      <li><a href="./api-troubleshooting.html">401/404/429 排错</a></li>
+    </ul>
+  </main>
+</body>
+</html>

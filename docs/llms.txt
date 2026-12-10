@@ -13,6 +13,15 @@
 - OpenAI-compatible / Codex / Cursor / Cline / Roo Code / OpenCode (`base_url`): `https://www.aifast.link/v1`
 - Gemini native: `https://www.aifast.link/v1beta/models/{model}:generateContent` (separate group; not included in GPT/Claude monthly plans)
 
+## Topic Guides (This Site)
+
+- Guide Home: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/
+- Claude Code Setup & Prompt Caching: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html
+- Codex CLI + GPT-6.2 Astra Responses Setup: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html
+- Cursor / Cline / Roo Code / OpenCode / CC Switch Setup: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html
+- Gemini 4 API Setup (Native vs OpenAI-Compatible): https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html
+- API 401/404/429 & Model Verification Troubleshooting: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html
+
 ## Popular Model Pages
 
 - GPT-6.2 Astra: https://www.aifast.link/pricing/gpt-6.2-astra

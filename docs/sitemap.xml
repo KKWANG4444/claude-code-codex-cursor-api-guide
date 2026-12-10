@@ -5,4 +5,29 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

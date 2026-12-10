@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>大模型 API 中转 401 / 404 / 429 / 流式中断与满血不降质验真排查指南 | AIFast Link</title>
+  <meta name="description" content="系统排查 AI API 中转站常见 401 鉴权失败、404 路径或模型未找到、429 限流、SSE 流式中断，以及如何通过在线检测工具与控制台日志验证满血模型不降质。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html#article",
+        "headline": "大模型 API 中转 401 / 404 / 429 / 流式中断与满血不降质验真排查指南",
+        "description": "面向 AIFast Link（www.aifast.link）及通用 OpenAI/Anthropic API 网关的 401、404、429、SSE 流式中断与模型降智检测排错手册。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html",
+        "inLanguage": "zh-CN",
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何判断中转站 API 是否存在降智或模型偷换？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "除了用在线模型接口检测工具与可控基准题对比，还应在控制台调用日志中核对实际路由模型、Token 用量与 Prompt Caching 读取比例。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; }
+    th,td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--panel); }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › 常见报错与满血验真排查</nav>
+    <h1>大模型 API 中转 401 / 404 / 429 与满血不降质验真排查指南</h1>
+    <section class="card">
+      <p>遇到 API 调用报错或怀疑响应质量波动时，可按下方清单快速隔离路径、密钥分组、协议差异与上游通道问题。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_signup">注册并创建测试 Key</a>
+        <a class="btn-secondary" href="https://docs.aifast.link/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check">在线模型接口检测</a>
+        <a class="btn-secondary" href="https://docs.aifast.link/guides/model-api-downgrade-detection/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_downgrade">降智验真指南</a>
+      </div>
+    </section>
+
+    <h2>一、高频 HTTP 错误速查</h2>
+    <table>
+      <thead>
+        <tr><th>状态码</th><th>常见根因</th><th>一步到位修复</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>401</strong></td><td>API Key 错误、未启用，或 Key 所属分组无权访问当前模型</td><td>在 <a href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_pricing">模型广场</a> 核对适用分组（如 Gemini 独立分组）</td></tr>
+        <tr><td><strong>404</strong></td><td>Base URL 多写或漏写 <code>/v1</code>（例如 Claude Code 误填 <code>/v1</code>），或模型 ID 已迭代</td><td>Claude Code 填 <code>https://www.aifast.link</code>，OpenAI 填 <code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>429</strong></td><td>并发请求过密或单次超长上下文触发频率限制</td><td>切换至对应模型的<strong>稳定分组</strong>或<strong>专属分组</strong>，设置合理重试退避</td></tr>
+        <tr><td><strong>SSE 中断</strong></td><td>网络代理超时或客户端过早断开长连接</td><td>参考 <a href="https://docs.aifast.link/guides/streaming-api-sse/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_sse">SSE 流式接入指南</a> 调大读取超时</td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、如何验证满血、不降质与官方协议透传</h2>
+    <ol>
+      <li>核对是否走原厂协议端点（如 Claude Code 走 <code>/v1/messages</code>，Codex 走 <code>/v1/responses</code>）。</li>
+      <li>连续多轮发送长上下文请求，在 AIFast Link 控制台日志中核对 <code>cache_read_input_tokens</code> 是否正常命中。</li>
+      <li>使用 <a href="https://docs.aifast.link/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check_body">在线模型检测工具</a> 或离线脚本检查实际协议返回与响应结构。</li>
+    </ol>
+
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_mnf">Model Not Found 排查</a></li>
+      <li><a href="./claude-code-setup.html">Claude Code 教程</a></li>
+      <li><a href="./codex-gpt-6-2-astra.html">Codex 教程</a></li>
+      <li><a href="./cursor-cline-roo-code.html">BYOK 客户端指南</a></li>
+    </ul>
+  </main>
+</body>
+</html>

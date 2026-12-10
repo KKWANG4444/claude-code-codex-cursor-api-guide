@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex CLI 接入 GPT-6.2 Astra / Sol 满血 Responses API 配置教程 | AIFast Link</title>
+  <meta name="description" content="一步步在 ~/.codex/config.toml 中配置 AIFast Link（www.aifast.link）自定义 Provider，通过 OpenAI Responses API 稳定直连满血 GPT-6.2 Astra 与 GPT-6.2 Sol。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html#article",
+        "headline": "Codex CLI 接入 GPT-6.2 Astra / Sol 满血 Responses API 配置教程",
+        "description": "配置 Codex CLI 使用 AIFast Link（https://www.aifast.link/v1）与 wire_api = \"responses\" 接入 GPT-6.2 Astra 和 GPT-6.2 Sol。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html",
+        "inLanguage": "zh-CN",
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Codex CLI 接入 AIFast Link 的 base_url 与 wire_api 应该怎么填？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 ~/.codex/config.toml 中新建自定义 provider，设置 base_url = \"https://www.aifast.link/v1\" 与 wire_api = \"responses\"，并在模型广场确认 Key 拥有 Codex 稳定分组或专属分组权限。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › Codex + GPT-6.2 Astra 配置</nav>
+    <h1>Codex CLI 接入 GPT-6.2 Astra / Sol 满血 Responses API 教程</h1>
+    <section class="card">
+      <p>在 <strong>AIFast Link（<code>www.aifast.link</code>）</strong> 细分了 <strong>Codex 专属分组、Codex 稳定分组与 Codex 特价分组</strong>。通过配置独立的自定义 Provider，既不覆盖你原有的默认设置，又能稳定调用 <code>gpt-6.2-astra</code> 与 <code>gpt-6.2-sol</code>。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_hero_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_astra">GPT-6.2 Astra 详情</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/gpt-6.2-sol?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_sol">GPT-6.2 Sol 详情</a>
+      </div>
+    </section>
+
+    <h2>一、配置 <code>~/.codex/config.toml</code></h2>
+    <pre><code>model_provider = "aifast_link"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+
+[model_providers.aifast_link]
+name = "AIFast Link"
+base_url = "https://www.aifast.link/v1"
+wire_api = "responses"
+requires_openai_auth = true</code></pre>
+
+    <h2>二、配置 <code>~/.codex/auth.json</code></h2>
+    <pre><code>{
+  "OPENAI_API_KEY": "你的_AIFast_Link_API_Key"
+}</code></pre>
+
+    <h2>三、常见迁移注意事项</h2>
+    <ul>
+      <li><strong>推理强度参数</strong>：GPT-6.2 Astra 新接入建议从 <code>medium</code> 起步；原 <code>none</code> / <code>minimal</code> 建议改用 <code>low</code>。</li>
+      <li><strong>协议核对</strong>：前往 <a href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_pricing">模型广场</a> 确认所选分组已开启 Responses（<code>/v1/responses</code>）或 Chat Completions。</li>
+    </ul>
+
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/tools/codex/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_official_doc">Codex 官方接入文档</a></li>
+      <li><a href="./claude-code-setup.html">Claude Code 直连教程</a></li>
+      <li><a href="./cursor-cline-roo-code.html">Cursor / Cline / Roo Code 指南</a></li>
+      <li><a href="./api-troubleshooting.html">401/404/429 排错指南</a></li>
+    </ul>
+
+    <section class="card">
+      <h2>立即开通 Codex 稳定中转</h2>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_footer_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=codex_footer_pricing">查看全部 GPT 模型价格</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

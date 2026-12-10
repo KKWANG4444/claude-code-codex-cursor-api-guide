@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Claude Code 国内直连 API 中转配置与 Prompt Caching 提示词缓存省钱教程 | AIFast Link</title>
+  <meta name="description" content="手把手配置 Claude Code 国内直连满血、不降质、稳定 Anthropic Messages API 中转，附 ANTHROPIC_BASE_URL 避坑说明与 Prompt Caching 提示词缓存（省 90% 输入成本）验证方法。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html#article",
+        "headline": "2026 Claude Code 国内直连 API 中转配置与 Prompt Caching 提示词缓存省钱教程",
+        "description": "使用 AIFast Link（www.aifast.link）原厂 Anthropic Messages 协议透传接入 Claude Code，支持 Claude Opus 5 / Sonnet 5.5 满血长上下文与 Prompt Caching。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html",
+        "inLanguage": "zh-CN",
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么 Claude Code 设置 ANTHROPIC_BASE_URL 后会报 404？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claude Code 会自动在 ANTHROPIC_BASE_URL 后拼接 /v1/messages。如果填成 https://www.aifast.link/v1 会变成 /v1/v1/messages 报 404，正确填法是裸域名 https://www.aifast.link。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何核对中转站是否透传了 Prompt Caching 提示词缓存？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "连续进行两轮以上对话后，在 AIFast Link 控制台调用日志中查看 cache_read_input_tokens 字段，非零即代表官方前缀缓存透传生效。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; line-height:1.65; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › Claude Code 国内直连教程</nav>
+    <h1>2026 Claude Code 国内直连 API 中转与 Prompt Caching 省钱教程</h1>
+    <section class="card">
+      <p>使用 <strong>AIFast Link（<code>www.aifast.link</code>）</strong> 提供的 <strong>Claude Code 专属分组 / Claude 稳定分组</strong>，通过原生 Anthropic Messages（<code>/v1/messages</code>）协议透传运行 <code>claude</code> CLI，支持满血 Max 级长上下文、Tool Use 与 <strong>Prompt Caching 提示词缓存</strong>。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_hero_signup">注册并创建 API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-opus-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_opus5">Claude Opus 5 详情</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_sonnet55">Claude Sonnet 5.5 详情</a>
+      </div>
+    </section>
+
+    <h2>一、5 分钟环境变量配置（macOS / Linux / Windows）</h2>
+    <p>注意：<code>ANTHROPIC_BASE_URL</code> 必须填裸域名 <code>https://www.aifast.link</code>，<strong>千万不要在结尾加 <code>/v1</code></strong>。</p>
+    <pre><code>export ANTHROPIC_BASE_URL="https://www.aifast.link"
+export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"
+# 从实时模型广场复制对应分组下可用的模型 ID
+export ANTHROPIC_MODEL="claude-sonnet-5-5"</code></pre>
+
+    <h2>二、验证 Prompt Caching（提示词缓存）是否真正透传</h2>
+    <ol>
+      <li>启动 <code>claude</code> 并针对当前项目连续提问 2 轮以上。</li>
+      <li>登录 <a href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_pricing">AIFast Link 控制台与模型广场</a> 查看调用日志，核对 <code>cache_read_input_tokens</code> 是否计入缓存读取费率。</li>
+      <li>如遇到模型无权限，请确认 API Key 已关联 <strong>Claude Code 专属分组</strong> 或 <strong>Claude 稳定分组</strong>。</li>
+    </ol>
+
+    <h2>三、推荐阅读与官方教程</h2>
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/tools/claude-code/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_official_doc">Claude Code 官方接入文档</a></li>
+      <li><a href="./codex-gpt-6-2-astra.html">Codex + GPT-6.2 Astra 教程</a></li>
+      <li><a href="./cursor-cline-roo-code.html">Cursor / Cline / Roo Code / CC Switch</a></li>
+      <li><a href="./api-troubleshooting.html">401/404/429 与满血验真排查</a></li>
+    </ul>
+
+    <section class="card">
+      <h2>立即获取稳定 Claude Code API Key</h2>
+      <p>注册 AIFast Link 即可创建一个统一 API Key，在控制台随时核对每次调用的真实模型与缓存读取用量。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_footer_signup">立即注册创建 Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_footer_pricing">查看实时分组与价格</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
