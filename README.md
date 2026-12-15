@@ -8,6 +8,7 @@
 
 ## 热门模型详情直达（核对分组、接口与实时价格）
 
+* [GPT-6.3 Astra API 接入专题（Responses / Codex）](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_gpt63_guide) · [GPT-6.3 Astra 实时价格与分组](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra63)
 * [GPT-6.2 Astra API 接入与参数](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra)
 * [Claude Opus 5 API 接入与分组](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_opus5)
 * [Claude Sonnet 5.5 API 接入与分组](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_sonnet55)
@@ -37,7 +38,7 @@ export ANTHROPIC_MODEL="claude-sonnet-5-5"
 
 ```toml
 model_provider = "aifast_link"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra" # 也可从官网实时目录选用 gpt-6.2-astra 等模型 ID
 model_reasoning_effort = "medium"
 
 [model_providers.aifast_link]
@@ -55,7 +56,7 @@ requires_openai_auth = true
 }
 ```
 
-* 详细教程：[Codex 接入指南](https://docs.aifast.link/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_codex_doc)
+* 详细教程：[Codex 接入指南](https://docs.aifast.link/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_codex_doc) · [GPT-6.3 Astra Responses 专题](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_codex_gpt63)
 
 ---
 
@@ -99,13 +100,19 @@ node --test
 
 ---
 
-## 六、常见报错快速排查（401 / 404 / 429）
+## 六、常见报错快速排查与站点分工（401 / 404 / 429 / 502）
 
-| 报错 | 常见原因 | 排查方法 |
+| 报错 / 关键字 | 常见原因 | 排查方法 |
 | :--- | :--- | :--- |
-| **404 Not Found** | Claude Code 多填了 `/v1`，或 OpenAI 兼容工具漏填 `/v1` | 用上面 `check-config.mjs` 核对路径，或确认模型 ID 拼写 |
-| **401 / 权限不足** | API Key 未开启对应分组（例如用 GPT 分组 Key 调 Gemini） | 前往 [模型广场](https://www.aifast.link/pricing) 核对模型所属分组 |
-| **429 / 流式中断** | 并发超限或单次上下文过长 | 切换至对应模型的**稳定分组**或**专属分组**，先发小请求验证 |
+| **`unexpected status 401 unauthorized: incorrect api key provided:`** | Codex / SDK 读取旧环境变量、混用他站 Key 或分组无权限 | 先用 `curl` 带 Link Key 直连 `/v1/models`，再到 [401 排错指南](https://docs.aifast.link/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_err_401) 逐项核查 |
+| **`model not found` / 404** | Claude Code 多填 `/v1`、OpenAI 漏填 `/v1` 或模型 ID 拼写/权限问题 | 用 `check-config.mjs` 校验路径，并在 [model not found 手册](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_err_mnf) 核对 `/v1/models` |
+| **`stream disconnected before completion: bad gateway`** | 长会话 SSE 断流、反向代理缓冲或读取超时 | 先对照短请求 `stream=false` 与 `stream=true`，参见 [502 断流排查](https://docs.aifast.link/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_err_502) |
+| **429 / 并发限流** | 并发超限或单次上下文过长 | 切换至对应模型的**稳定分组**或**专属分组**，核对 `Retry-After` 退避 |
+
+### 双站分工说明（接入查 Link，验真查 HK）
+
+* **API 接入、模型配置与价格目录（AIFast Link）**：[GPT-6.3 Astra 接入指南](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_split_gpt63) · [实时模型价格](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_split_pricing)
+* **模型质量检测与降智对比（AIFast HK）**：[在线模型兼容检测工具](https://docs.aifast.hk/model-check/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_split_check) · [大模型降智检测排查清单](https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_split_downgrade)
 
 * 注册创建 API Key：[https://www.aifast.link/sign-up](https://www.aifast.link/sign-up?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_footer_signup)
 * 在线成本计算器与算例：[aifast-link-api-examples](https://github.com/KKWANG4444/aifast-link-api-examples)

@@ -69,8 +69,9 @@
       <p>遇到 API 调用报错或怀疑响应质量波动时，可按下方清单快速隔离路径、密钥分组、协议差异与上游通道问题。</p>
       <div class="actions">
         <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_signup">注册并创建测试 Key</a>
-        <a class="btn-secondary" href="https://docs.aifast.link/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check">在线模型接口检测</a>
-        <a class="btn-secondary" href="https://docs.aifast.link/guides/model-api-downgrade-detection/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_downgrade">降智验真指南</a>
+        <a class="btn-secondary" href="https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_gpt63">GPT-6.3 Astra 接入教程</a>
+        <a class="btn-secondary" href="https://docs.aifast.hk/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check">HK 在线模型接口检测</a>
+        <a class="btn-secondary" href="https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_downgrade">HK 降智验真指南</a>
       </div>
     </section>
 
@@ -80,10 +81,10 @@
         <tr><th>状态码</th><th>常见根因</th><th>一步到位修复</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>401</strong></td><td>API Key 错误、未启用，或 Key 所属分组无权访问当前模型</td><td>在 <a href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_pricing">模型广场</a> 核对适用分组（如 Gemini 独立分组）</td></tr>
-        <tr><td><strong>404</strong></td><td>Base URL 多写或漏写 <code>/v1</code>（例如 Claude Code 误填 <code>/v1</code>），或模型 ID 已迭代</td><td>Claude Code 填 <code>https://www.aifast.link</code>，OpenAI 填 <code>https://www.aifast.link/v1</code></td></tr>
+        <tr><td><strong>401 · <code>unexpected status 401 unauthorized: incorrect api key provided:</code></strong></td><td>API Key 错误、旧环境变量残留，或 Key 所属分组无权访问当前模型</td><td>先用 <code>curl</code> 请求 <code>/v1/models</code> 核对 Key，并在 <a href="https://docs.aifast.link/troubleshooting/401-invalid-api-key/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_401">401 排查手册</a> 与 <a href="https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_pricing">模型广场</a> 核对适用分组</td></tr>
+        <tr><td><strong>404 · <code>model not found</code></strong></td><td>Base URL 多写或漏写 <code>/v1</code>（例如 Claude Code 误填 <code>/v1</code>），或模型 ID 与分组权限不匹配</td><td>Claude Code 填 <code>https://www.aifast.link</code>，OpenAI 填 <code>https://www.aifast.link/v1</code>，参见 <a href="https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_404">model not found 手册</a></td></tr>
         <tr><td><strong>429</strong></td><td>并发请求过密或单次超长上下文触发频率限制</td><td>切换至对应模型的<strong>稳定分组</strong>或<strong>专属分组</strong>，设置合理重试退避</td></tr>
-        <tr><td><strong>SSE 中断</strong></td><td>网络代理超时或客户端过早断开长连接</td><td>参考 <a href="https://docs.aifast.link/guides/streaming-api-sse/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_sse">SSE 流式接入指南</a> 调大读取超时</td></tr>
+        <tr><td><strong>502 / SSE · <code>stream disconnected before completion: bad gateway</code></strong></td><td>长流式代理超时、缓冲截断或客户端过早断开长连接</td><td>用 <code>stream: false</code> 与 <code>stream: true</code> 短请求对照排查，参见 <a href="https://docs.aifast.link/troubleshooting/502-stream-disconnected/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_sse">502 与断流排查</a></td></tr>
       </tbody>
     </table>
 
@@ -91,7 +92,7 @@
     <ol>
       <li>核对是否走原厂协议端点（如 Claude Code 走 <code>/v1/messages</code>，Codex 走 <code>/v1/responses</code>）。</li>
       <li>连续多轮发送长上下文请求，在 AIFast Link 控制台日志中核对 <code>cache_read_input_tokens</code> 是否正常命中。</li>
-      <li>使用 <a href="https://docs.aifast.link/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check_body">在线模型检测工具</a> 或离线脚本检查实际协议返回与响应结构。</li>
+      <li>使用 <a href="https://docs.aifast.hk/model-check/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_model_check_body">AIFast HK 在线模型检测工具</a> 与 <a href="https://docs.aifast.hk/guides/model-api-downgrade-detection/?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=troubleshoot_downgrade_body">降智检测指南</a> 核对响应结构、SSE 与工具调用稳定性。</li>
     </ol>
 
     <ul class="pills">

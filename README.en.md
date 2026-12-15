@@ -8,6 +8,7 @@ This repository provides credential-free configuration templates, 401/404/429 tr
 
 ## Popular Model Catalog Pages
 
+* [GPT-6.3 Astra API Setup Guide (Responses & Codex)](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_gpt63_guide) · [GPT-6.3 Astra Live Pricing](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra63)
 * [GPT-6.2 Astra API Setup & Specs](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra)
 * [Claude Opus 5 API Setup & Groups](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_opus5)
 * [Claude Sonnet 5.5 API Setup & Groups](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_sonnet55)
@@ -37,7 +38,7 @@ Add an isolated provider entry in `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aifast_link"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra" # Or copy another verified ID such as gpt-6.2-astra from the catalog
 model_reasoning_effort = "medium"
 
 [model_providers.aifast_link]
@@ -55,7 +56,7 @@ Put your key in `~/.codex/auth.json`:
 }
 ```
 
-* Full docs: [Codex guide](https://docs.aifast.link/en/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_codex_doc)
+* Full docs: [Codex guide](https://docs.aifast.link/en/tools/codex/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_codex_doc) · [GPT-6.3 Astra Responses guide](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_codex_gpt63)
 
 ---
 
@@ -97,13 +98,19 @@ node --test
 
 ---
 
-## 6. Quick Troubleshooting (401 / 404 / 429)
+## 6. Quick Troubleshooting & Domain Split (401 / 404 / 429 / 502)
 
-| Status | Likely Cause | Fix |
+| Verbatim Error / Status | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| **404 Not Found** | Extra `/v1` in Claude Code or missing `/v1` in OpenAI clients | Validate with `check-config.mjs` and copy exact model ID |
-| **401 / Unauthorized** | API Key lacks permission for the model's group | Verify group eligibility on the [Live Pricing Page](https://www.aifast.link/pricing) |
-| **429 / Stream Drop** | Rate limit or oversized context | Switch to a dedicated/stable group and test with a small request first |
+| **`unexpected status 401 unauthorized: incorrect api key provided:`** | Stale shell env var or key from another gateway | Test `/v1/models` with `curl` first, then follow the [401 troubleshooting guide](https://docs.aifast.link/en/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_err_401) |
+| **`model not found` / 404** | Extra `/v1` in Claude Code, missing `/v1` in OpenAI clients, or unpermitted group | Validate with `check-config.mjs` and review [model not found checks](https://docs.aifast.link/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_err_mnf) |
+| **`stream disconnected before completion: bad gateway`** | SSE timeout, proxy buffering, or upstream stream drop | Compare short `stream=false` vs `stream=true`; see [502 stream drop guide](https://docs.aifast.link/en/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_err_502) |
+| **429 / Rate Limit** | Concurrency limit or oversized single context | Switch to a dedicated/stable group and honor `Retry-After` backoff |
+
+### Site Specialization (Link for API Access · HK for Quality Verification)
+
+* **API Setup & Model Catalog (AIFast Link)**: [GPT-6.3 Astra Setup Guide](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_split_gpt63) · [GPT-6.3 Astra Pricing](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_split_pricing)
+* **Model Quality & Downgrade Checks (AIFast HK)**: [Online Model Check Tool](https://docs.aifast.hk/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_split_check) · [Degradation Test Checklist](https://docs.aifast.hk/en/guides/model-api-downgrade-detection/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_split_downgrade)
 
 * Sign up & create API Key: [https://www.aifast.link/sign-up](https://www.aifast.link/sign-up?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_footer_signup)
 * Cost calculator & SDK examples: [aifast-link-api-examples](https://github.com/KKWANG4444/aifast-link-api-examples)

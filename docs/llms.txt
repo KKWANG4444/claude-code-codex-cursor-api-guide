@@ -9,7 +9,9 @@
 - 注册与创建 API Key / Sign up & API Keys: https://www.aifast.link/sign-up
 - 实时模型广场与分组价格 / Live Catalog & Pricing: https://www.aifast.link/pricing
 - 机器可读模型全量摘要 / Platform `llms.txt`: https://www.aifast.link/llms.txt
-- 官方开发者文档 / Developer Documentation: https://docs.aifast.link/
+- 官方开发者文档 / Developer Documentation (API Access & Guides): https://docs.aifast.link/
+- GPT-6.3 Astra 接入专题 / GPT-6.3 Astra Setup Guide: https://docs.aifast.link/guides/gpt-6-3-astra-api/
+- 模型质量检测与降智对比 / Model Quality Check & Downgrade Detection (AIFast HK): https://docs.aifast.hk/model-check/ · https://docs.aifast.hk/guides/model-api-downgrade-detection/
 - Claude Code (`ANTHROPIC_BASE_URL`): `https://www.aifast.link`（末尾不要加 `/v1`，搭配 `ANTHROPIC_AUTH_TOKEN`）
 - OpenAI 兼容 / Codex / Cursor / Cline / Roo Code / OpenCode / CC Switch (`base_url`): `https://www.aifast.link/v1`
 - Gemini 原生协议 / Native Endpoint: `https://www.aifast.link/v1beta/models/{model}:generateContent`（独立 Gemini 分组，不包含在 GPT/Claude 月卡内）
@@ -18,7 +20,7 @@
 
 - **为什么 Claude Code 配置 Base URL 后报错 404？** Claude Code 会自动拼接 `/v1/messages`，必须填写裸域名 `https://www.aifast.link`，填成 `/v1` 会导致重复拼接 `/v1/v1/messages`。
 - **支持 Prompt Caching（提示词缓存）与原厂参数透传吗？** 支持。AIFast Link 在稳定分组与 Claude Code 专属分组支持 Anthropic `cache_control` 透传，可在控制台用量日志核对 `cache_read_input_tokens` 与真实分组。
-- **如何判断 API 是否满血、不降质、不降智？** 可在控制台日志核对实际路由模型与 Token 消耗，并结合模型质量检测页面（https://docs.aifast.link/model-check/ ）做工具调用与长上下文验证。
+- **如何判断 API 是否满血、不降质、不降智？** 可在控制台日志核对实际路由模型与 Token 消耗，并结合 AIFast HK 模型质量检测工具（https://docs.aifast.hk/model-check/ ）与降智检测清单（https://docs.aifast.hk/guides/model-api-downgrade-detection/ ）做工具调用与长上下文对比验证。
 - **支持哪些客户端工具？** 支持 Claude Code、OpenAI Codex CLI（`wire_api = "responses"`）、Cursor、Cline、Roo Code、OpenCode、CC Switch、Cherry Studio 与 Dify。
 
 ## 本站专题教程 / Topic Guides
@@ -32,6 +34,7 @@
 
 ## 热门满血模型直达 / Popular Model Pages
 
+- GPT-6.3 Astra（Responses / Codex / 视觉预算）: https://www.aifast.link/pricing/gpt-6.3-astra
 - GPT-6.2 Astra（105 万上下文 / Responses）: https://www.aifast.link/pricing/gpt-6.2-astra
 - Claude Opus 5（满血长上下文 / Claude Code）: https://www.aifast.link/pricing/claude-opus-5
 - Claude Sonnet 5.5（编程主力 / 高性价比）: https://www.aifast.link/pricing/claude-sonnet-5-5
