@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>2026 Claude Code 国内直连 API 中转配置与 Prompt Caching 提示词缓存省钱教程 | AIFast Link</title>
-  <meta name="description" content="手把手配置 Claude Code 国内直连满血、不降质、稳定 Anthropic Messages API 中转，附 ANTHROPIC_BASE_URL 避坑说明与 Prompt Caching 提示词缓存（省 90% 输入成本）验证方法。" />
+  <meta name="description" content="使用 Claude Opus 5.6 和 Sonnet 5.6 配置 Claude Code 国内直连满血、不降质、稳定 Anthropic Messages API 中转，附 ANTHROPIC_BASE_URL 避坑说明与 Prompt Caching 提示词缓存（省 90% 输入成本）验证方法。" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html" />
   <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
@@ -16,7 +16,7 @@
         "@type": "TechArticle",
         "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html#article",
         "headline": "2026 Claude Code 国内直连 API 中转配置与 Prompt Caching 提示词缓存省钱教程",
-        "description": "使用 AIFast Link（www.aifast.link）原厂 Anthropic Messages 协议透传接入 Claude Code，支持 Claude Opus 5 / Sonnet 5.5 满血长上下文与 Prompt Caching。",
+        "description": "AIFast Link Claude Opus 5.6 和 Sonnet 5.6 配置：核对 Anthropic Messages、Claude Code 分组和 Prompt Caching 用量。",
         "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html",
         "inLanguage": "zh-CN",
         "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
@@ -76,16 +76,19 @@
       <div class="actions">
         <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_hero_signup">注册并创建 API Key</a>
         <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-opus-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_opus5">Claude Opus 5 详情</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-opus-5-6?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_opus56">Claude Opus 5.6 详情</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-sonnet-5-6?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_sonnet56">Claude Sonnet 5.6 详情</a>
         <a class="btn-secondary" href="https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github_pages&utm_medium=guide&utm_campaign=dev_tools_guide&utm_content=claude_code_sonnet55">Claude Sonnet 5.5 详情</a>
       </div>
     </section>
 
     <h2>一、5 分钟环境变量配置（macOS / Linux / Windows）</h2>
+    <p>示例使用 <code>claude-sonnet-5-6</code>。改用 Opus 时，将模型 ID 换成 <code>claude-opus-5-6</code>。先核对 <a href="https://docs.aifast.link/providers/claude-api/#claude-5-6">分组与月卡范围</a>，再看工具调用和缓存用量。</p>
     <p>注意：<code>ANTHROPIC_BASE_URL</code> 必须填裸域名 <code>https://www.aifast.link</code>，<strong>千万不要在结尾加 <code>/v1</code></strong>。</p>
     <pre><code>export ANTHROPIC_BASE_URL="https://www.aifast.link"
 export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"
 # 从实时模型广场复制对应分组下可用的模型 ID
-export ANTHROPIC_MODEL="claude-sonnet-5-5"</code></pre>
+export ANTHROPIC_MODEL="claude-sonnet-5-6"</code></pre>
 
     <h2>二、验证 Prompt Caching（提示词缓存）是否真正透传</h2>
     <ol>

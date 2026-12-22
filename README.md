@@ -11,6 +11,8 @@
 * [GPT-6.3 Astra API 接入专题（Responses / Codex）](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_gpt63_guide) · [GPT-6.3 Astra 实时价格与分组](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra63)
 * [GPT-6.2 Astra API 接入与参数](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra)
 * [Claude Opus 5 API 接入与分组](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_opus5)
+* [Claude Opus 5.6 API 接入与分组](https://www.aifast.link/pricing/claude-opus-5-6?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_opus56)
+* [Claude Sonnet 5.6 API 接入与分组](https://www.aifast.link/pricing/claude-sonnet-5-6?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_sonnet56)
 * [Claude Sonnet 5.5 API 接入与分组](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_sonnet55)
 * [Gemini 4 Neon API 接入与独立分组](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_gemini4neon)
 
@@ -18,13 +20,15 @@
 
 ## 一、Claude Code 国内直连与 Prompt Caching（提示词缓存）配置
 
+示例使用 `claude-sonnet-5-6`。改用 Claude Opus 5.6 时，只把 `ANTHROPIC_MODEL` 改为 `claude-opus-5-6`。先确认所选 Link 分组的 Key 可见目标 ID，再验证流式结束和工具回传。 [Claude 5.6 分组与接口核对](https://docs.aifast.link/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=claude56-clients-zh#claude-5-6)
+
 Claude Code 使用 Anthropic 原生 Messages 协议（`/v1/messages`），客户端会自动在 `ANTHROPIC_BASE_URL` 后拼接路径，因此 **不要在域名后面加 `/v1`**。
 
 ```bash
 export ANTHROPIC_BASE_URL="https://www.aifast.link"
 export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"
 # 可选：从 https://www.aifast.link/pricing 复制模型 ID
-export ANTHROPIC_MODEL="claude-sonnet-5-5"
+export ANTHROPIC_MODEL="claude-sonnet-5-6"
 ```
 
 * **提示词缓存（Prompt Caching）核对**：多轮长上下文开发时，可在 AIFast Link 控制台的调用日志中查看 `cache_read_input_tokens` 与模型消耗明细，核对缓存透传与实际模型调用。

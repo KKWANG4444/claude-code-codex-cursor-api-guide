@@ -34,8 +34,12 @@
 
 ## 热门满血模型直达 / Popular Model Pages
 
+- Claude Opus 5.6 / Sonnet 5.6: Link listed both models in the stable and dedicated Claude Code groups on 2026-12-22. Check group access and plan coverage separately: https://docs.aifast.link/en/providers/claude-api/#claude-5-6
+
 - GPT-6.3 Astra（Responses / Codex / 视觉预算）: https://www.aifast.link/pricing/gpt-6.3-astra
 - GPT-6.2 Astra（105 万上下文 / Responses）: https://www.aifast.link/pricing/gpt-6.2-astra
 - Claude Opus 5（满血长上下文 / Claude Code）: https://www.aifast.link/pricing/claude-opus-5
+- Claude Opus 5.6: https://www.aifast.link/pricing/claude-opus-5-6
+- Claude Sonnet 5.6: https://www.aifast.link/pricing/claude-sonnet-5-6
 - Claude Sonnet 5.5（编程主力 / 高性价比）: https://www.aifast.link/pricing/claude-sonnet-5-5
 - Gemini 4 Neon（独立 Gemini 分组）: https://www.aifast.link/pricing/gemini-4-neon
