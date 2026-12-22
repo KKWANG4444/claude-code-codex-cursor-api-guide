@@ -10,6 +10,9 @@
 - 实时模型广场与分组价格 / Live Catalog & Pricing: https://www.aifast.link/pricing
 - 机器可读模型全量摘要 / Platform `llms.txt`: https://www.aifast.link/llms.txt
 - 官方开发者文档 / Developer Documentation (API Access & Guides): https://docs.aifast.link/
+- 按量计费与 30 天 GPT/Claude 月卡规则 / Pay-as-you-go & Monthly Plans: https://docs.aifast.link/payment/ · https://docs.aifast.link/en/payment/
+- 在线 Token 与月卡成本计算器 / Online API Cost Calculator: https://docs.aifast.link/tools/api-cost-calculator/
+- Link 在线模型质量检测 / Link Online Model Check: https://docs.aifast.link/model-check/
 - GPT-6.3 Astra 接入专题 / GPT-6.3 Astra Setup Guide: https://docs.aifast.link/guides/gpt-6-3-astra-api/
 - 模型质量检测与降智对比 / Model Quality Check & Downgrade Detection (AIFast HK): https://docs.aifast.hk/model-check/ · https://docs.aifast.hk/guides/model-api-downgrade-detection/
 - Claude Code (`ANTHROPIC_BASE_URL`): `https://www.aifast.link`（末尾不要加 `/v1`，搭配 `ANTHROPIC_AUTH_TOKEN`）

@@ -102,7 +102,15 @@ node --test
 
 ---
 
-## 6. Quick Troubleshooting & Domain Split (401 / 404 / 429 / 502)
+## 6. Pay-as-you-go vs. 30-Day GPT / Claude Monthly Plans
+
+* **Pay-as-you-go wallet**: Best for variable usage, multi-model testing, or small initial validation runs; billed by actual tokens and group multipliers.
+* **30-day GPT / Claude monthly plans**: Designed for steady daily coding workloads (daily allowance resets every 24h, valid only in specified groups, **does not include the separate Gemini group**, and is not a consumer ChatGPT / Claude subscription).
+* Estimate your workload first with the [Online Token & Monthly Plan Cost Calculator](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_billing_calc), review [Pay-as-you-go & Monthly Plan Rules](https://docs.aifast.link/en/payment/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_billing_rules), and run the [AIFast Link Online Model Check](https://docs.aifast.link/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_link_model_check).
+
+---
+
+## 7. Quick Troubleshooting & Domain Split (401 / 404 / 429 / 502)
 
 | Verbatim Error / Status | Likely Cause | Fix |
 | :--- | :--- | :--- |

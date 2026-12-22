@@ -104,7 +104,15 @@ node --test
 
 ---
 
-## 六、常见报错快速排查与站点分工（401 / 404 / 429 / 502）
+## 六、按量计费 vs 30 天 GPT / Claude 月卡速查
+
+* **按量钱包**：适合低频调用、多模型混用或刚起步的小流量验证，按实际 Token 与分组倍率扣费。
+* **30 天 GPT / Claude 月卡**：面向高频固定编程工作流（每日额度重置，仅适用于套餐指定分组，**不包含独立 Gemini 分组**，也不是 ChatGPT / Claude 消费者会员）。
+* 付款前建议先用 [在线 Token 与月卡成本计算器](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_billing_calc) 估算，再核对 [按量与月卡计费规则](https://docs.aifast.link/payment/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_billing_rules) 与 [AIFast Link 在线模型检测](https://docs.aifast.link/model-check/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_link_model_check)。
+
+---
+
+## 七、常见报错快速排查与站点分工（401 / 404 / 429 / 502）
 
 | 报错 / 关键字 | 常见原因 | 排查方法 |
 | :--- | :--- | :--- |
