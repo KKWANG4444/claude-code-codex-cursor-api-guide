@@ -11,6 +11,8 @@ This repository provides credential-free configuration templates, 401/404/429 tr
 * [GPT-6.3 Astra API Setup Guide (Responses & Codex)](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_gpt63_guide) · [GPT-6.3 Astra Live Pricing](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra63)
 * [GPT-6.2 Astra API Setup & Specs](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra)
 * [Claude Opus 5 API Setup & Groups](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_opus5)
+* [Claude Opus 5.6 API Setup & Groups](https://www.aifast.link/pricing/claude-opus-5-6?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_opus56)
+* [Claude Sonnet 5.6 API Setup & Groups](https://www.aifast.link/pricing/claude-sonnet-5-6?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_sonnet56)
 * [Claude Sonnet 5.5 API Setup & Groups](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_sonnet55)
 * [Gemini 4 Neon API Setup & Separate Group](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_gemini4neon)
 
@@ -18,13 +20,15 @@ This repository provides credential-free configuration templates, 401/404/429 tr
 
 ## 1. Claude Code & Prompt Caching Setup
 
+The example uses `claude-sonnet-5-6`. To try Claude Opus 5.6, set `ANTHROPIC_MODEL` to `claude-opus-5-6`. Verify the exact ID with your Link group key before testing streaming and tool calls. [Claude 5.6 group and endpoint checks](https://docs.aifast.link/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=claude56-clients-en#claude-5-6)
+
 Claude Code uses the native Anthropic Messages endpoint (`/v1/messages`) and appends `/v1/messages` automatically — **do NOT append `/v1`** to `ANTHROPIC_BASE_URL`.
 
 ```bash
 export ANTHROPIC_BASE_URL="https://www.aifast.link"
 export ANTHROPIC_AUTH_TOKEN="YOUR_AIFAST_LINK_API_KEY"
 # Optional: copy exact model ID from https://www.aifast.link/pricing
-export ANTHROPIC_MODEL="claude-sonnet-5-5"
+export ANTHROPIC_MODEL="claude-sonnet-5-6"
 ```
 
 * **Prompt Caching verification**: For multi-turn coding sessions, check `cache_read_input_tokens` and per-request model usage logs inside your AIFast Link console.
