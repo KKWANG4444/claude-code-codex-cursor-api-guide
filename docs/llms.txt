@@ -30,19 +30,15 @@
 
 - 配置中心首页 / Guide Home: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/
 - Claude Code 接入与 Prompt Caching 提示词缓存教程: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html
-- Codex CLI 接入 GPT-6.2 Astra Responses API 教程: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html
+- Codex CLI 接入 GPT-6.3 / 6.2 Astra Responses API 教程: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html
 - Cursor / Cline / Roo Code / OpenCode / CC Switch 配置: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html
 - Gemini 4 API（原生 `/v1beta` 与 OpenAI 兼容对比）: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/gemini-4-api-setup.html
 - API 401 / 404 / 429 / SSE 流式中断与满血验真排查: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/api-troubleshooting.html
 
-## 热门满血模型直达 / Popular Model Pages
+## 热门满血模型直达 / Popular Model Pages（2026-12-27 目录复核）
 
-- Claude Opus 5.6 / Sonnet 5.6: Link listed both models in the stable and dedicated Claude Code groups on 2026-12-22. Check group access and plan coverage separately: https://docs.aifast.link/en/providers/claude-api/#claude-5-6
-
-- GPT-6.3 Astra（Responses / Codex / 视觉预算）: https://www.aifast.link/pricing/gpt-6.3-astra
-- GPT-6.2 Astra（105 万上下文 / Responses）: https://www.aifast.link/pricing/gpt-6.2-astra
-- Claude Opus 5（满血长上下文 / Claude Code）: https://www.aifast.link/pricing/claude-opus-5
-- Claude Opus 5.6: https://www.aifast.link/pricing/claude-opus-5-6
-- Claude Sonnet 5.6: https://www.aifast.link/pricing/claude-sonnet-5-6
-- Claude Sonnet 5.5（编程主力 / 高性价比）: https://www.aifast.link/pricing/claude-sonnet-5-5
+- GPT-6.3 Astra（最新旗舰，Codex 稳定/专属/特价分组，Responses / Chat）: https://www.aifast.link/pricing/gpt-6.3-astra · 专题文档: https://docs.aifast.link/guides/gpt-6-3-astra-api/
+- Claude Opus 5.6（最新旗舰，Claude Code 稳定/专属分组，Anthropic / OpenAI 端点）: https://www.aifast.link/pricing/claude-opus-5-6 · 接入核对: https://docs.aifast.link/providers/claude-api/#claude-5-6
+- Claude Sonnet 5.6（最新主力，Claude Code 稳定/专属分组，Anthropic / OpenAI 端点）: https://www.aifast.link/pricing/claude-sonnet-5-6 · 接入核对: https://docs.aifast.link/en/providers/claude-api/#claude-5-6
+- GPT-6.2 Astra（历史兼容，105 万上下文 / Responses）: https://www.aifast.link/pricing/gpt-6.2-astra
 - Gemini 4 Neon（独立 Gemini 分组）: https://www.aifast.link/pricing/gemini-4-neon

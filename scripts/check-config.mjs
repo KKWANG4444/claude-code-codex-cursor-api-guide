@@ -89,13 +89,13 @@ export function formatSnippet(client = 'claude-code') {
     return [
       'export ANTHROPIC_BASE_URL="https://www.aifast.link"',
       'export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"',
-      '# 从 https://www.aifast.link/pricing 复制精确模型 ID，如 claude-opus-5 / claude-sonnet-5-5',
+      '# 从 https://www.aifast.link/pricing 复制精确模型 ID，如 claude-opus-5-6 / claude-sonnet-5-6',
     ].join('\n');
   }
   if (client === 'codex') {
     return [
       'model_provider = "aifast_link"',
-      'model = "gpt-6.2-astra"',
+      'model = "gpt-6.3-astra"',
       'model_reasoning_effort = "medium"',
       '',
       '[model_providers.aifast_link]',
