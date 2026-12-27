@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [**注册并获取 API Key**](https://www.aifast.link/sign-up?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_top_signup) · [实时模型广场](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_top_pricing) · [在线网页指南](https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/) · [官方文档](https://docs.aifast.link/)
 
-本仓库提供开源、无密钥依赖的 AI 编程客户端接入模板、401/404/429 排错表与 Base URL 离线校验工具，面向 **AIFast Link（`www.aifast.link`）**——支持 GPT、Claude（适配 Max 级长上下文与 Claude Code）及 Gemini 的**满血、稳定、不降质大模型 API 中转平台**（原厂协议透传，细分稳定分组、专属分组与特价分组）。
+本仓库提供开源、无密钥依赖的 AI 编程客户端接入模板、401/404/429 排错表与 Base URL 离线校验工具，面向 **AIFast Link（`www.aifast.link`）**——专注 **OpenAI GPT、Anthropic Claude 与 Google Gemini 三家顶流模型的月度订阅与高频稳定使用**（原厂协议透传，细分稳定分组、专属分组与特价分组，不堆砌泛杂模型）。
 
 > 注：本仓库为 `www.aifast.link` 的独立开源接入指南与离线配置检查工具，具体模型 ID、分组权限、支持协议与实时价格均以 [AIFast Link 实时模型广场](https://www.aifast.link/pricing) 为准。
 
