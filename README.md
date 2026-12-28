@@ -6,8 +6,11 @@
 
 > 注：本仓库为 `www.aifast.link` 的独立开源接入指南与离线配置检查工具，具体模型 ID、分组权限、支持协议与实时价格均以 [AIFast Link 实时模型广场](https://www.aifast.link/pricing) 为准。
 
-## 热门模型详情直达（核对分组、接口与实时价格）
+## 热门订阅专题与模型详情直达（核对月卡、分组、接口与实时价格）
 
+* [**Claude Code 订阅与月卡方案（4 档对照 + Opus 5.6 稳定接入）**](https://docs.aifast.link/guides/claude-code-subscription-alternative/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_sub_claude) · [仓库速查版](claude-code-codex-monthly-subscription-guide.md)
+* [**Codex CLI 月卡与订阅方案（4 档对照 + GPT-6.3 Astra Responses）**](https://docs.aifast.link/guides/codex-subscription-monthly-plan/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_sub_codex)
+* [**GPT、Claude、Gemini 三家顶流模型订阅与稳定选型指南**](https://docs.aifast.link/guides/big3-flagship-model-subscription-guide/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_sub_big3)
 * [GPT-6.3 Astra API 接入专题（Responses / Codex）](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_gpt63_guide) · [GPT-6.3 Astra 实时价格与分组](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra63)
 * [GPT-6.2 Astra API 接入与参数](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_astra)
 * [Claude Opus 5 API 接入与分组](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=zh_model_opus5)

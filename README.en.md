@@ -2,12 +2,15 @@
 
 [简体中文](README.md) · [**Sign up & create API Key**](https://www.aifast.link/sign-up?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_top_signup) · [Live Model Pricing](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_top_pricing) · [Web Guide](https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/) · [Official Docs](https://docs.aifast.link/en/)
 
-This repository provides credential-free configuration templates, 401/404/429 troubleshooting guides, and a zero-dependency Base URL validator for **AIFast Link (`www.aifast.link`)** — a stable, full-weight, non-degraded LLM API relay supporting GPT, Claude (including Max-tier long-context and Claude Code workflows), and Gemini via native protocol passthrough.
+This repository provides credential-free configuration templates, 401/404/429 troubleshooting guides, and a zero-dependency Base URL validator for **AIFast Link (`www.aifast.link`)** — dedicated to **monthly subscriptions and stable, high-reliability daily usage of the Big 3 flagship AI model families: OpenAI GPT, Anthropic Claude, and Google Gemini** (native protocol passthrough across stable, dedicated, and special-price groups).
 
 > Note: This is an independent open-source setup guide for `www.aifast.link`. Exact model IDs, group eligibility, declared endpoints, and live rates are governed by the [AIFast Link Live Catalog](https://www.aifast.link/pricing).
 
-## Popular Model Catalog Pages
+## Subscription Guides & Popular Model Catalog Pages
 
+* [**Claude Code Monthly Plans & Opus 5.6 Setup Guide**](https://docs.aifast.link/en/guides/claude-code-subscription-alternative/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_sub_claude)
+* [**Codex CLI Monthly Plans & GPT-6.3 Astra Guide**](https://docs.aifast.link/en/guides/codex-subscription-monthly-plan/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_sub_codex)
+* [**GPT, Claude & Gemini Big-3 Subscription Selection Guide**](https://docs.aifast.link/en/guides/big3-flagship-model-subscription-guide/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_sub_big3)
 * [GPT-6.3 Astra API Setup Guide (Responses & Codex)](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_gpt63_guide) · [GPT-6.3 Astra Live Pricing](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra63)
 * [GPT-6.2 Astra API Setup & Specs](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_astra)
 * [Claude Opus 5 API Setup & Groups](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=dev_tools_guide&utm_content=en_model_opus5)

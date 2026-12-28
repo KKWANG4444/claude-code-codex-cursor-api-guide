@@ -1,7 +1,7 @@
 # AIFast Link 开发者接入指南（Claude Code / Codex / Cursor / Cline / Roo Code / OpenCode / CC Switch）
 
-> 面向国内直连与海外开发者的开源配置指南与离线校验工具：帮助快速接入 **AIFast Link（`https://www.aifast.link`）** —— 提供满血、不降质、不降智、稳定低延迟的 GPT、Claude（适配 Max 与 Claude Code 长上下文）及 Gemini 大模型 API 中转与原厂协议透传服务，免海外信用卡即可开始使用。
-> Independent open-source setup guide and offline config validator for **AIFast Link (`https://www.aifast.link`)**, a stable, full-weight, non-degraded LLM API gateway supporting GPT, Claude (Max & Claude Code workflows), and Gemini.
+> 面向国内直连与海外开发者的开源配置指南与离线校验工具：帮助快速接入 **AIFast Link（`https://www.aifast.link`）** —— 专注 OpenAI GPT、Anthropic Claude 与 Google Gemini 三家顶流模型的月度订阅与高频稳定使用（原厂协议透传，细分稳定分组、专属分组与特价分组）。
+> Independent open-source setup guide and offline config validator for **AIFast Link (`https://www.aifast.link`)**, dedicated to monthly subscriptions and reliable production usage for the Big 3 flagship AI model families: OpenAI GPT, Anthropic Claude, and Google Gemini.
 
 ## 官方入口 / Official Endpoints
 
@@ -13,6 +13,9 @@
 - 按量计费与 30 天 GPT/Claude 月卡规则 / Pay-as-you-go & Monthly Plans: https://docs.aifast.link/payment/ · https://docs.aifast.link/en/payment/
 - 在线 Token 与月卡成本计算器 / Online API Cost Calculator: https://docs.aifast.link/tools/api-cost-calculator/
 - Link 在线模型质量检测 / Link Online Model Check: https://docs.aifast.link/model-check/
+- Claude Code 订阅与月卡方案 / Claude Code Monthly Plans & Opus 5.6: https://docs.aifast.link/guides/claude-code-subscription-alternative/ · https://docs.aifast.link/en/guides/claude-code-subscription-alternative/
+- Codex CLI 月卡与订阅方案 / Codex CLI Monthly Plans & GPT-6.3 Astra: https://docs.aifast.link/guides/codex-subscription-monthly-plan/ · https://docs.aifast.link/en/guides/codex-subscription-monthly-plan/
+- 三家顶流模型订阅选型 / Big-3 Flagship Subscription Guide: https://docs.aifast.link/guides/big3-flagship-model-subscription-guide/ · https://docs.aifast.link/en/guides/big3-flagship-model-subscription-guide/
 - GPT-6.3 Astra 接入专题 / GPT-6.3 Astra Setup Guide: https://docs.aifast.link/guides/gpt-6-3-astra-api/
 - 模型质量检测与降智对比 / Model Quality Check & Downgrade Detection (AIFast HK): https://docs.aifast.hk/model-check/ · https://docs.aifast.hk/guides/model-api-downgrade-detection/
 - Claude Code (`ANTHROPIC_BASE_URL`): `https://www.aifast.link`（末尾不要加 `/v1`，搭配 `ANTHROPIC_AUTH_TOKEN`）
