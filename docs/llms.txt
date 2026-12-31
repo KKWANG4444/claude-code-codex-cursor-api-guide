@@ -32,6 +32,7 @@
 ## 本站专题教程 / Topic Guides
 
 - 配置中心首页 / Guide Home: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/
+- 三家顶流模型月卡订阅与稳定使用方案 / Big-3 Flagship Monthly Subscriptions: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/monthly-subscriptions.html
 - Claude Code 接入与 Prompt Caching 提示词缓存教程: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/claude-code-setup.html
 - Codex CLI 接入 GPT-6.3 / 6.2 Astra Responses API 教程: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/codex-gpt-6-2-astra.html
 - Cursor / Cline / Roo Code / OpenCode / CC Switch 配置: https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/cursor-cline-roo-code.html

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Claude Code / Codex CLI / Gemini 三家顶流模型订阅与月卡稳定方案 | AIFast Link</title>
+  <meta name="description" content="AIFast Link（www.aifast.link）三家顶流模型月度订阅与稳定使用指南：覆盖 Claude Code 月卡（Opus 5.6 / Sonnet 5.6）、Codex CLI 月卡（GPT-6.3 Astra Responses API）与 Gemini 独立分组边界，支持国内直连与按量对比。" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <link rel="canonical" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/monthly-subscriptions.html" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/monthly-subscriptions.html#article",
+        "headline": "2026 Claude Code / Codex CLI / Gemini 三家顶流模型订阅与月卡稳定方案",
+        "description": "面向高频 AI 编程与研究开发者的三家顶流模型（GPT、Claude、Gemini）月卡订阅、稳定分组与按量计费选型指南。",
+        "url": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/monthly-subscriptions.html",
+        "inLanguage": ["zh-CN", "en"],
+        "about": { "@type": "Organization", "name": "AIFast Link", "url": "https://www.aifast.link/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://kkwang4444.github.io/claude-code-codex-cursor-api-guide/monthly-subscriptions.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "AIFast Link 的月卡订阅包含哪些三家顶流模型？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claude Code 月卡覆盖指定分组的 Claude 系列（含 Claude Opus 5.6 与 Sonnet 5.6），Codex 月卡覆盖指定分组的 OpenAI GPT 系列（含 GPT-6.3 Astra）。Google Gemini 使用独立分组按量计费，不包含在 GPT 或 Claude 月卡内。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "高频使用 Claude Code 或 Codex CLI，选月卡还是按量更划算？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "每天持续多轮编码与长上下文重构建议优先选 30 天指定分组月卡以锁定每日额度上限；偶发调用或短对话任务可选按量计费，也可先用官方 API 成本计算器估算。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fff; --fg:#1a1517; --muted:#6d6268; --line:#e8dfe3; --panel:#faf7f8; --accent:#a72842; --on-accent:#fff; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#181416; --fg:#f4edf0; --muted:#c4b6bd; --line:#483b42; --panel:#251e22; --accent:#ff8da4; --on-accent:#1a1517; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.75 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; }
+    main { max-width:900px; margin:0 auto; padding:36px 20px 64px; overflow-wrap:anywhere; }
+    nav { font-size:14px; color:var(--muted); margin-bottom:14px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); line-height:1.25; margin:0 0 16px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:14px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+    .btn-secondary { background:transparent; color:var(--fg); border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; }
+    th,td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--panel); }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    .pills { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .pills a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./">开源接入首页</a> › 三家顶流模型订阅与月卡方案</nav>
+    <h1>2026 Claude Code / Codex CLI / Gemini 三家顶流模型订阅与月卡稳定方案</h1>
+    <section class="card">
+      <p><strong>AIFast Link（<code>www.aifast.link</code>）</strong> 专注 OpenAI GPT、Anthropic Claude 与 Google Gemini <strong>三家顶流旗舰模型的月度订阅与高频稳定使用</strong>：支持国内直连、无需海外信用卡、原厂协议透传（Anthropic Messages / OpenAI Responses / Gemini 原生），并在控制台透明核对每次调用的模型与用量日志。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=hero_signup">注册并开通月卡 / API Key</a>
+        <a class="btn-secondary" href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=hero_pricing">查看实时分组与价格</a>
+        <a class="btn-secondary" href="https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=hero_calc">估算按量 vs 月卡成本</a>
+      </div>
+    </section>
+
+    <h2>一、三家顶流旗舰模型订阅边界一览</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>厂商与旗舰型号</th>
+          <th>主力客户端与协议</th>
+          <th>计费与月卡适用范围</th>
+          <th>官方深度指南</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Anthropic Claude</strong><br /><code>claude-opus-5-6</code> / <code>claude-sonnet-5-6</code></td>
+          <td>Claude Code（<code>/v1/messages</code>，支持 Prompt Caching）</td>
+          <td>支持 30 天 Claude Code 专属月卡与按量稳定分组</td>
+          <td><a href="https://docs.aifast.link/guides/claude-code-subscription-alternative/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=table_claude">Claude Code 订阅与月卡指南</a></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI GPT</strong><br /><code>gpt-6.3-astra</code> / <code>gpt-6.2-astra</code></td>
+          <td>Codex CLI（<code>/v1/responses</code>）与 OpenAI SDK</td>
+          <td>支持 30 天 Codex 专属月卡与按量稳定/特价分组</td>
+          <td><a href="https://docs.aifast.link/guides/codex-subscription-monthly-plan/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=table_codex">Codex CLI 月卡订阅指南</a></td>
+        </tr>
+        <tr>
+          <td><strong>Google Gemini</strong><br /><code>gemini-4-neon</code> / <code>gemini-3.6-flash</code></td>
+          <td>Gemini 原生 <code>/v1beta</code> 与 OpenAI 兼容接口</td>
+          <td><strong>独立 Gemini 分组按量计费</strong>（不包含在 GPT/Claude 月卡内）</td>
+          <td><a href="https://docs.aifast.link/providers/gemini-api/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=table_gemini">Gemini 独立分组接入文档</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>二、双语官方专题文档（深度对比与实时规则）</h2>
+    <ul class="pills">
+      <li><a href="https://docs.aifast.link/guides/big3-flagship-model-subscription-guide/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_big3_zh">三家顶流模型订阅与稳定使用总览（中文）</a></li>
+      <li><a href="https://docs.aifast.link/en/guides/big3-flagship-model-subscription-guide/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_big3_en">Big-3 Flagship Subscription Guide (EN)</a></li>
+      <li><a href="https://docs.aifast.link/guides/claude-code-subscription-alternative/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_claude_zh">Claude Code 国内稳定订阅替代方案</a></li>
+      <li><a href="https://docs.aifast.link/en/guides/claude-code-subscription-alternative/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_claude_en">Claude Code Subscription Alternative (EN)</a></li>
+      <li><a href="https://docs.aifast.link/guides/codex-subscription-monthly-plan/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_codex_zh">Codex CLI 月卡与 GPT-6.3 Astra 指南</a></li>
+      <li><a href="https://docs.aifast.link/en/guides/codex-subscription-monthly-plan/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_codex_en">Codex Monthly Plan &amp; GPT-6.3 Astra (EN)</a></li>
+      <li><a href="https://docs.aifast.link/payment/?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=pill_payment">完整按量与月卡计费规则</a></li>
+    </ul>
+
+    <h2>三、选型建议与本地配置教程</h2>
+    <ol>
+      <li><strong>多文件重构与全天候编程</strong>：优先配置 Claude Code（<code>ANTHROPIC_BASE_URL=https://www.aifast.link</code>），参考 <a href="./claude-code-setup.html">Claude Code 配置教程</a> 并核对 Prompt Caching 缓存读取明细。</li>
+      <li><strong>终端代理与 Responses 工具链</strong>：在 Codex CLI 中配置 <code>wire_api = "responses"</code> 与 <code>gpt-6.3-astra</code>，参考 <a href="./codex-gpt-6-2-astra.html">Codex CLI 配置教程</a>。</li>
+      <li><strong>多模态与超长文档补充</strong>：搭配独立 Gemini 分组按量调用，不占用 GPT/Claude 月卡每日额度，参考 <a href="./gemini-4-api-setup.html">Gemini 接入教程</a>。</li>
+    </ol>
+
+    <section class="card">
+      <h2>立即体验三家旗舰模型稳定直连</h2>
+      <p>具体套餐档位、每日重置额度与模型分组适用范围均以 <a href="https://www.aifast.link/pricing?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=footer_pricing">AIFast Link 模型广场</a> 及控制台订阅页实时显示为准。</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://www.aifast.link/sign-up?utm_source=github_pages&utm_medium=guide&utm_campaign=big3_subscription&utm_content=footer_signup">立即注册并查看套餐</a>
+        <a class="btn-secondary" href="./">返回开源接入首页</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
